@@ -1,0 +1,32 @@
+# Ayush Srivastava — Full Technical Profile (llms-full.txt)
+
+## Identity & Contact
+- Name: Ayush Srivastava
+- Role: Software Development Engineer
+- Location: Gurugram, India
+- Email: ayush050419@gmail.com
+- Phone: +91-9162853387
+- Website: https://ayushprojects.space/
+- Resume PDF: https://ayushprojects.space/Ayush_Srivastava_Resume.pdf
+- GitHub: https://github.com/Ayush04H
+- LinkedIn: https://www.linkedin.com/in/ayush-srivastava-aks04102002
+
+## Technical Skills
+- Languages: Java, Python, SQL, JavaScript, TypeScript, Bash
+- Frameworks & Libraries: Spring Boot, REST APIs, JPA/Hibernate, FastAPI, React, JUnit, Mockito
+- Databases & Caching: PostgreSQL, PostGIS, Redis, AWS RDS, BigQuery
+- Infrastructure & DevOps: AWS (EC2, Cognito, CloudWatch), Docker, NGINX, GitHub Actions, CI/CD
+
+## Education
+- Bachelor of Technology (BTech), Computer Science and Engineering (09/2021 – 06/2025)
+- Bharati Vidyapeeth University College of Engineering, Pune, India
+- CGPA: 8.90 / 10.00
+- Coursework: Data Structures & Algorithms, Operating Systems, DBMS, System Design
+
+## Achievements & Certifications
+- ACES Coding Challenge Finalist (top competitors out of 250+ students)
+- AICTE Computer Science Hackathon (Cleared Group Stages)
+- EPST Head & Active Member, ITSA (Information Technology Students' Association)
+- Volleyball Tournaments: 10+ tournaments, 3 gold medals, 1 silver, 2 personal awards
+- Certification: Database Structures and Management with MySQL (Coursera)
+- Certification: MLOps Bootcamp: Mastering AI Operations (Udemy)

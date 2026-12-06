@@ -1,0 +1,31 @@
+# Ayush Srivastava — Software Development Engineer
+
+> Portfolio of Ayush Srivastava, Software Development Engineer with 1.5 years of experience building scalable backend platforms, spatial analytics tools, GIS routing engines, and transit optimization systems in Java (Spring Boot), Python (FastAPI), PostgreSQL/PostGIS, and AWS.
+
+- **Website**: https://ayushprojects.space/
+- **Resume (PDF)**: https://ayushprojects.space/Ayush_Srivastava_Resume.pdf
+- **Location**: Gurugram, India
+- **Email**: ayush050419@gmail.com
+- **GitHub**: https://github.com/Ayush04H
+- **LinkedIn**: https://www.linkedin.com/in/ayush-srivastava-aks04102002
+
+## Experience
+- **Software Development Engineer — Street Surge** (`07/2025 – Present`, Gurugram, India):
+  - Resolved OutOfMemory crashes in a high-scale GIS routing engine via Spring Data JPA Projections and Jackson zero-allocation streaming, cutting heap footprint from 1.5GB to 60MB (>95%) and improving P90 API burst latency by 13.3x (68.5s to 5.1s).
+  - Built the Schedio transit scheduling suite (Spring Boot, React, Timefold solvers, OR-Tools), reducing manual scheduling cycles by >75%.
+  - Developed FLUX, a multi-tenant geospatial platform with dual-level RBAC and dynamic billing (Python microservice + React/TypeScript).
+  - Consolidated 10+ Java & Python microservices onto AWS EC2 with Docker and NGINX (HTTP/2 + GZIP), cutting network payloads by 82%.
+- **Data Scientist & Machine Learning Intern — Street Surge** (`02/2025 – 06/2025`, Pune, India):
+  - Built Python ETL pipelines loading 10TB+ raw spatial GPS telemetry into Google BigQuery; cut batch pipeline time from 15h to 6h (60% reduction).
+- **AI & Computer Vision Engineer — Pre-School AI Surveillance (Freelance)**:
+  - Built an AI-powered real-time computer vision surveillance and automated safety alert pipeline for a pre-school using Python and OpenCV/YOLO.
+- **Software Engineer Intern — Cere Labs** (`06/2024 – 08/2024`, Mumbai, India):
+  - Built a `pytest` framework validating 1,200+ system prompts and FAISS + OpenAI embedding workflows reducing retrieval latency by 45%.
+
+## Featured Projects
+- [Fleet Optimization](https://fleet-optimization.ayushprojects.space/): Distributed Spring Boot + PostgreSQL + WebSockets + React platform (<100ms latency for 500+ connections, row-level locking under 1,000+ concurrent requests).
+- [LLM Doc Summarizer](https://github.com/Ayush04H/LLM-Doc-Summarizer): Async FastAPI microservice (50 concurrent requests) with multi-stage Docker CI/CD (<4 min deploy).
+- **Pre-School AI Surveillance (Freelance)**: Real-time RTSP computer vision safety monitoring & alerting system.
+
+## Extended Context
+- [Full Profile & Technical Details](https://ayushprojects.space/llms-full.txt)

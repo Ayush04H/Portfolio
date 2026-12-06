@@ -5,43 +5,48 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
-import Education from './components/Education';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Skills from './components/Skills';
+import Education from './components/Education';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import ThreeMotionBackground from './components/canvas/ThreeMotionBackground';
 import { trackSectionView } from './utils/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
     useEffect(() => {
-        // Initialize Lenis smooth scrolling — tuned for performance
-        const lenis = new Lenis({
-            duration: 1.0,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothTouch: false,
-            touchMultiplier: 1.5,
-        });
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Sync Lenis scroll with GSAP ScrollTrigger
-        lenis.on('scroll', ScrollTrigger.update);
+        let lenis = null;
+        let rafCb = null;
 
-        const rafCb = (time) => lenis.raf(time * 1000);
-        gsap.ticker.add(rafCb);
-        gsap.ticker.lagSmoothing(0);
+        if (!prefersReducedMotion) {
+            lenis = new Lenis({
+                duration: 0.9,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smoothTouch: false,
+            });
 
-        // Smooth scroll anchor navigation using Lenis
+            lenis.on('scroll', ScrollTrigger.update);
+            rafCb = (time) => lenis.raf(time * 1000);
+            gsap.ticker.add(rafCb);
+            gsap.ticker.lagSmoothing(0);
+        }
+
         const handleAnchorClick = function (e) {
             e.preventDefault();
             const targetId = this.getAttribute('href');
             if (targetId && targetId !== '#') {
                 const target = document.querySelector(targetId);
                 if (target) {
-                    lenis.scrollTo(target, { offset: -70 });
+                    if (lenis) {
+                        lenis.scrollTo(target, { offset: -72 });
+                    } else {
+                        target.scrollIntoView({ behavior: 'auto' });
+                    }
                 }
             }
         };
@@ -67,8 +72,8 @@ function App() {
         sectionElements.forEach(sec => sectionObserver.observe(sec));
 
         return () => {
-            gsap.ticker.remove(rafCb);
-            lenis.destroy();
+            if (rafCb) gsap.ticker.remove(rafCb);
+            if (lenis) lenis.destroy();
             anchors.forEach(anchor => anchor.removeEventListener('click', handleAnchorClick));
             sectionObserver.disconnect();
         };
@@ -76,15 +81,14 @@ function App() {
 
     return (
         <div className="App">
-            <ThreeMotionBackground />
             <Navbar />
             <main>
                 <Hero />
                 <About />
-                <Skills />
-                <Education />
                 <Experience />
                 <Projects />
+                <Skills />
+                <Education />
                 <Achievements />
                 <Contact />
             </main>

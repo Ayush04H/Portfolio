@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Code2 } from 'lucide-react';
+import { Menu, X, FileDown } from 'lucide-react';
 import { trackClick, trackSectionView } from '../utils/analytics';
 import './Navbar.css';
 
@@ -10,33 +10,28 @@ const Navbar = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
-
-            // Update active section based on scroll position
-            const sections = ['home', 'about', 'skills', 'education', 'experience', 'projects', 'achievements', 'contact'];
+            setIsScrolled(window.scrollY > 24);
+            const sections = ['home', 'about', 'experience', 'projects', 'skills', 'education', 'achievements', 'contact'];
             const current = sections.find(section => {
                 const element = document.getElementById(section);
                 if (element) {
                     const rect = element.getBoundingClientRect();
-                    return rect.top <= 100 && rect.bottom >= 100;
+                    return rect.top <= 110 && rect.bottom >= 110;
                 }
                 return false;
             });
             if (current) setActiveSection(current);
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     const navLinks = [
-        { name: 'Home', href: '#home' },
         { name: 'About', href: '#about' },
-        { name: 'Skills', href: '#skills' },
-        { name: 'Education', href: '#education' },
         { name: 'Experience', href: '#experience' },
         { name: 'Projects', href: '#projects' },
-        { name: 'Achievements', href: '#achievements' },
+        { name: 'Skills', href: '#skills' },
         { name: 'Contact', href: '#contact' },
     ];
 
@@ -49,41 +44,14 @@ const Navbar = () => {
     };
 
     return (
-        <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+        <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container navbar-container">
-                <a href="#home" className="navbar-logo">
-                    <div className="logo-icon">
-                        <Code2 size={28} strokeWidth={2.5} />
-                    </div>
-                    <span className="logo-text">AKS</span>
+                <a href="#home" className="navbar-logo" onClick={() => trackClick('Nav - Logo', 'navbar')}>
+                    <span className="logo-dot" />
+                    <span className="logo-text">ayush.srivastava</span>
                 </a>
 
-                {/* Desktop Menu */}
-                <ul className="navbar-menu desktop-menu">
-                    {navLinks.map((link) => (
-                        <li key={link.name}>
-                            <a
-                                href={link.href}
-                                className={`nav-link ${activeSection === link.href.substring(1) ? 'active' : ''}`}
-                                onClick={() => handleLinkClick(link)}
-                            >
-                                {link.name}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-
-                {/* Mobile Menu Toggle */}
-                <button
-                    className="mobile-menu-toggle"
-                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    aria-label="Toggle menu"
-                >
-                    {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
-
-                {/* Mobile Menu */}
-                <div className={`mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
+                <nav className="desktop-menu" aria-label="Primary navigation">
                     <ul className="navbar-menu">
                         {navLinks.map((link) => (
                             <li key={link.name}>
@@ -96,10 +64,63 @@ const Navbar = () => {
                                 </a>
                             </li>
                         ))}
+                        <li>
+                            <a
+                                href="/Ayush_Srivastava_Resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="nav-resume-btn"
+                                onClick={() => trackClick('Resume PDF', 'navbar')}
+                            >
+                                <FileDown size={14} />
+                                <span>Resume</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <button
+                    className="mobile-menu-toggle"
+                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    aria-label="Toggle menu"
+                    aria-expanded={isMobileMenuOpen}
+                >
+                    {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                </button>
+            </div>
+
+            {isMobileMenuOpen && (
+                <div className="mobile-menu">
+                    <ul className="mobile-nav-list">
+                        {navLinks.map((link) => (
+                            <li key={link.name}>
+                                <a
+                                    href={link.href}
+                                    className={`mobile-nav-link ${activeSection === link.href.substring(1) ? 'active' : ''}`}
+                                    onClick={() => handleLinkClick(link)}
+                                >
+                                    {link.name}
+                                </a>
+                            </li>
+                        ))}
+                        <li>
+                            <a
+                                href="/Ayush_Srivastava_Resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mobile-nav-link"
+                                onClick={() => {
+                                    setIsMobileMenuOpen(false);
+                                    trackClick('Resume PDF', 'navbar_mobile');
+                                }}
+                            >
+                                Resume (PDF)
+                            </a>
+                        </li>
                     </ul>
                 </div>
-            </div>
-        </nav>
+            )}
+        </header>
     );
 };
 

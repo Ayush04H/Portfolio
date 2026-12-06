@@ -1,82 +1,55 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Card3D from './Card3D';
+import React from 'react';
+import { Code2, Layers, Database, Cloud } from 'lucide-react';
 import './Skills.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const Skills = () => {
-    const sectionRef = useRef(null);
-
     const skillCategories = [
         {
-            category: 'Languages & Fundamentals',
-            skills: ['Java', 'Python', 'C++', 'SQL', 'JavaScript', 'Bash', 'DSA', 'OOD'],
-            color: 'var(--color-amber)',
-            icon: '{ }'
+            icon: <Code2 size={17} />,
+            category: 'Languages',
+            skills: ['Java', 'Python', 'SQL', 'JavaScript', 'TypeScript', 'Bash']
         },
         {
-            category: 'Backend & Web Frameworks',
-            skills: ['Spring Boot 3', 'React', 'Django', 'FastAPI', 'REST APIs', 'Microservices', 'WebSockets', 'Nginx'],
-            color: 'var(--color-indigo)',
-            icon: '⚙'
+            icon: <Layers size={17} />,
+            category: 'Frameworks & Libraries',
+            skills: ['Spring Boot', 'REST APIs', 'JPA / Hibernate', 'FastAPI', 'React', 'JUnit', 'Mockito']
         },
         {
-            category: 'Cloud, DevOps & Systems',
-            skills: ['AWS (EC2, RDS, Cognito, S3)', 'Docker', 'Kubernetes', 'Linux', 'GitHub Actions', 'CI/CD'],
-            color: 'var(--color-violet)',
-            icon: '☁'
+            icon: <Database size={17} />,
+            category: 'Databases & Caching',
+            skills: ['PostgreSQL', 'PostGIS', 'Redis', 'AWS RDS', 'BigQuery']
         },
         {
-            category: 'Data, AI & Best Practices',
-            skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'ML / PyTorch', 'LLMs & GenAI', 'ETL Pipelines', 'TDD', 'Agile'],
-            color: 'var(--color-emerald)',
-            icon: '◈'
+            icon: <Cloud size={17} />,
+            category: 'Infrastructure & DevOps',
+            skills: ['AWS (EC2, Cognito, CloudWatch)', 'Docker', 'NGINX', 'GitHub Actions', 'CI/CD']
         }
     ];
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.fromTo('.skill-card',
-                { opacity: 0, y: 55, rotationX: 25, rotationY: 10, scale: 0.9, transformPerspective: 1000 },
-                {
-                    opacity: 1, y: 0, rotationX: 0, rotationY: 0, scale: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out',
-                    scrollTrigger: { trigger: '.skills-grid', start: 'top 85%' }
-                }
-            );
-        }, sectionRef);
-        return () => ctx.revert();
-    }, []);
-
     return (
-        <section id="skills" className="section skills" ref={sectionRef}>
+        <section id="skills" className="section skills">
             <div className="container">
                 <div className="section-header">
+                    <span className="section-eyebrow">04 / Stack</span>
                     <h2 className="section-title">Technical Skills</h2>
-                    <div className="title-underline"><span className="underline-dot" /></div>
                     <p className="section-description">
-                        My engineering stack — scalable microservices, cloud infrastructure, and AI systems
+                        Core languages, frameworks, spatial databases, and cloud infrastructure used in production.
                     </p>
                 </div>
 
                 <div className="skills-grid">
                     {skillCategories.map((cat, i) => (
-                        <Card3D
-                            key={i}
-                            className="skill-card"
-                            style={{ '--cat-color': cat.color }}
-                            maxTilt={10}
-                        >
-                            <div className="cat-accent-top"></div>
-                            <div className="cat-icon">{cat.icon}</div>
-                            <h3 className="cat-title">{cat.category}</h3>
+                        <div key={i} className="bento-tile skill-card">
+                            <div className="skill-card-head">
+                                <span className="skill-icon">{cat.icon}</span>
+                                <h3 className="cat-title">{cat.category}</h3>
+                            </div>
                             <div className="skills-pills">
                                 {cat.skills.map((s, si) => (
-                                    <span key={si} className="skill-pill">{s}</span>
+                                    <span key={si} className="skill-pill mono">{s}</span>
                                 ))}
                             </div>
-                        </Card3D>
+                        </div>
                     ))}
                 </div>
             </div>

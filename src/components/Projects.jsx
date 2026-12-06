@@ -1,226 +1,236 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Github, X, Activity, Cpu, Server, ShieldCheck, Layers } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Card3D from './Card3D';
-import { trackClick, trackOutbound, trackEvent } from '../utils/analytics';
+import React, { useState } from 'react';
+import { ArrowUpRight, Github, X, Layers, Route, FileText, ShieldCheck } from 'lucide-react';
+import { trackClick, trackOutbound } from '../utils/analytics';
 import './Projects.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const Projects = () => {
-    const sectionRef = useRef(null);
     const [selected, setSelected] = useState(null);
 
     const projects = [
         {
-            title: 'Fleet-Optimization Platform',
-            badge: 'Enterprise Telematics',
-            color: 'var(--color-amber)',
-            description: 'Enterprise fleet telematics platform with real-time vehicle tracking, automated dispatch, and optimized routing algorithms processing 2M+ nodes.',
+            icon: <Route size={17} />,
+            featured: true,
+            title: 'Fleet Optimization',
+            badge: 'Distributed Systems · Featured',
+            description: 'Distributed backend and real-time telemetry platform processing live vehicle updates and high-concurrency booking validations.',
             features: [
-                'Live location broadcasting via WebSockets < 50ms latency',
-                'Scheduling validation for driver work-hour compliance',
-                'Automated severe-weather rerouting with CRON jobs',
-                'Routing saving $15K+ in fleet fuel costs',
-                'Multi-tenant AWS infrastructure — 99.5% availability'
+                'Distributed backend processing simulated telemetry data via bidirectional WebSockets (<100ms latency for 500+ active connections).',
+                'Concurrent booking-validation engine using database transaction isolation and row-level locking across 1,000+ simultaneous requests.'
             ],
-            tech: ['Java', 'Spring Boot 3', 'React', 'PostgreSQL', 'WebSockets', 'AWS'],
-            link: 'https://fleet-optimization.ayushpersonal.space/',
+            tech: ['Spring Boot', 'PostgreSQL', 'WebSockets', 'React'],
+            link: 'https://fleet-optimization.ayushprojects.space/',
             github: 'https://github.com/Ayush04H/Fleet-Optimization',
             arch: {
-                throughput: '2M+ Nodes / Day',
-                latency:    '< 50ms WebSocket',
-                database:   'PostgreSQL Spatial',
-                impact:     '$15K+ Fuel Savings'
+                throughput: '1,000+ Concurrent Req',
+                latency: '< 100ms WebSocket',
+                database: 'PostgreSQL Row-Locking',
+                impact: '500+ Active Streams'
             }
         },
         {
-            title: 'Loan Approval ML Engine',
-            badge: 'ML Inference',
-            color: 'var(--color-indigo)',
-            description: 'High-concurrency ML inference microservice predicting loan approvals across 10K+ records with sub-20ms response SLAs and async FastAPI endpoints.',
+            icon: <FileText size={17} />,
+            featured: false,
+            title: 'LLM Doc Summarizer',
+            badge: 'GenAI & Async API',
+            description: 'Scalable FastAPI microservice with asynchronous document summarization endpoints and automated multi-stage Docker CI/CD.',
             features: [
-                'ML model evaluating 10K+ historical records',
-                'Sub-20ms prediction via optimized matrix ops',
-                'Async REST APIs with FastAPI & Pydantic validation',
-                'Containerized with Docker for multi-env deploys',
-                'Interactive Streamlit dashboard — < 100ms SLA'
+                'Scalable FastAPI microservice with async endpoints handling up to 50 concurrent requests without thread blocking.',
+                'Automated CI/CD pipeline via GitHub Actions and multi-stage Docker builds, reducing container image size by >40% and deploy time to <4 min.'
             ],
-            tech: ['Python', 'Machine Learning', 'FastAPI', 'Streamlit', 'Docker'],
-            link: 'https://loan-predication-ayush04h.streamlit.app/',
-            github: null,
-            arch: {
-                throughput: '10K+ Records',
-                latency:    '< 20ms Inference',
-                database:   'In-Memory ML Cache',
-                impact:     '99.9% Risk Automation'
-            }
-        },
-        {
-            title: 'LLM-Doc-Summarizer',
-            badge: 'GenAI & NLP',
-            color: 'var(--color-violet)',
-            description: 'Async document processing app using BART transformer models for dynamic text summarization with vectorized embedding storage for semantic retrieval.',
-            features: [
-                'Async processing with BART transformer models',
-                'Modular FastAPI microservice + background workers',
-                'Automated CI/CD via GitHub Actions',
-                'Docker containerization for high availability',
-                'Vectorized embeddings for semantic retrieval'
-            ],
-            tech: ['Python', 'React', 'BART', 'FastAPI', 'Docker', 'GitHub Actions'],
+            tech: ['Python', 'FastAPI', 'Docker', 'React', 'GitHub Actions'],
             link: null,
             github: 'https://github.com/Ayush04H/LLM-Doc-Summarizer',
             arch: {
-                throughput: 'Multi-Page Parsing',
-                latency:    'Async Background Queue',
-                database:   'Vector Embeddings',
-                impact:     '85% Review Time Saved'
+                throughput: '50 Concurrent Async',
+                latency: 'Non-Blocking I/O',
+                database: 'Multi-Stage Docker',
+                impact: '< 4 Min CI/CD Deploy'
+            }
+        },
+        {
+            icon: <ShieldCheck size={17} />,
+            featured: false,
+            title: 'Pre-School AI Surveillance',
+            badge: 'Freelance · Computer Vision',
+            description: 'Freelance AI-powered computer vision surveillance and safety monitoring system built for a pre-school environment.',
+            features: [
+                'Real-time camera stream inference for campus and classroom safety monitoring with automated zone-boundary alerts.',
+                'Lightweight Python & FastAPI backend built for low-latency alert dispatch on edge/local hardware.'
+            ],
+            tech: ['Python', 'Computer Vision', 'OpenCV / YOLO', 'FastAPI'],
+            link: null,
+            github: null,
+            arch: {
+                throughput: 'Real-Time RTSP Feeds',
+                latency: 'Low-Latency Inference',
+                database: 'Event Alert Logs',
+                impact: 'Automated Safety Alerts'
             }
         }
     ];
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.fromTo('.project-card',
-                { opacity: 0, y: 60, rotationX: 25, rotationY: -10, scale: 0.9, transformPerspective: 1000 },
-                {
-                    opacity: 1, y: 0, rotationX: 0, rotationY: 0, scale: 1,
-                    duration: 0.85, stagger: 0.15, ease: 'power3.out',
-                    scrollTrigger: { trigger: '.projects-grid', start: 'top 85%' }
-                }
-            );
-        }, sectionRef);
-        return () => ctx.revert();
-    }, []);
-
     return (
-        <section id="projects" className="section projects" ref={sectionRef}>
+        <section id="projects" className="section projects">
             <div className="container">
                 <div className="section-header">
-                    <h2 className="section-title">Featured Projects</h2>
-                    <div className="title-underline"><span className="underline-dot" /></div>
+                    <span className="section-eyebrow">03 / Selected Work</span>
+                    <h2 className="section-title">Projects</h2>
                     <p className="section-description">
-                        Distributed platforms, real-time telematics, and high-concurrency ML inference services
+                        Distributed backend platforms, asynchronous microservices, and applied computer vision systems.
                     </p>
                 </div>
 
-                <div className="projects-grid">
+                <div className="projects-bento-grid">
                     {projects.map((p, i) => (
-                        <Card3D
+                        <article
                             key={i}
-                            className="project-card"
-                            style={{ '--proj-color': p.color }}
-                            maxTilt={8}
-                            inner3D={false}
+                            className={`bento-tile project-card ${p.featured ? 'project-featured' : ''}`}
                         >
-                            <div className="proj-top-bar"></div>
-                            <div className="proj-body card-3d-inner">
-                                <div className="proj-header">
-                                    <span className="proj-badge">{p.badge}</span>
-                                    <button className="arch-trigger" onClick={() => {
+                            <div className="proj-header">
+                                <div className="proj-badge-group">
+                                    <span className="proj-icon-well">{p.icon}</span>
+                                    <span className="proj-badge mono">{p.badge}</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    className="arch-trigger"
+                                    onClick={() => {
                                         trackClick('View Architecture', 'projects', { project_title: p.title });
                                         setSelected(p);
-                                    }}>
-                                        <Layers size={13} /> Arch
-                                    </button>
-                                </div>
-
-                                <h3 className="proj-title">{p.title}</h3>
-                                <p className="proj-desc">{p.description}</p>
-
-                                <ul className="proj-features">
-                                    {p.features.map((f, fi) => (
-                                        <li key={fi} className="proj-feature">
-                                            <span className="feat-dot" />
-                                            <span>{f}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                <div className="proj-tech">
-                                    {p.tech.map((t, ti) => <span key={ti} className="tech-chip">{t}</span>)}
-                                </div>
-
-                                <div className="proj-links">
-                                    {p.link && (
-                                        <a href={p.link}
-                                           target="_blank"
-                                           rel="noopener noreferrer"
-                                           className="proj-link proj-link-primary"
-                                           onClick={() => trackOutbound(p.link, `project_live_${p.title}`)}>
-                                            <ExternalLink size={15} /> Live Demo
-                                        </a>
-                                    )}
-                                    {p.github && (
-                                        <a href={p.github}
-                                           target="_blank"
-                                           rel="noopener noreferrer"
-                                           className="proj-link proj-link-ghost"
-                                           onClick={() => trackOutbound(p.github, `project_github_${p.title}`)}>
-                                            <Github size={15} /> Source
-                                        </a>
-                                    )}
-                                </div>
+                                    }}
+                                >
+                                    <Layers size={13} />
+                                    <span>Specs</span>
+                                </button>
                             </div>
-                        </Card3D>
+
+                            <h3 className="proj-title">{p.title}</h3>
+                            <p className="proj-desc">{p.description}</p>
+
+                            <ul className="proj-features">
+                                {p.features.map((f, fi) => (
+                                    <li key={fi}>{f}</li>
+                                ))}
+                            </ul>
+
+                            {p.featured && (
+                                <div className="proj-featured-metrics">
+                                    <div className="pf-metric">
+                                        <span className="pf-val mono">{p.arch.throughput}</span>
+                                        <span className="pf-lbl">Load Tested</span>
+                                    </div>
+                                    <div className="pf-metric">
+                                        <span className="pf-val mono">{p.arch.latency}</span>
+                                        <span className="pf-lbl">Streaming SLA</span>
+                                    </div>
+                                    <div className="pf-metric">
+                                        <span className="pf-val mono">{p.arch.impact}</span>
+                                        <span className="pf-lbl">Concurrency</span>
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="proj-footer">
+                                <div className="proj-tech">
+                                    {p.tech.map((t, ti) => (
+                                        <span key={ti} className="tech-chip mono">{t}</span>
+                                    ))}
+                                </div>
+
+                                {(p.link || p.github) && (
+                                    <div className="proj-links">
+                                        {p.link && (
+                                            <a
+                                                href={p.link}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="proj-link proj-link-primary"
+                                                onClick={() => trackOutbound(p.link, `project_live_${p.title}`)}
+                                            >
+                                                <span>Live Demo</span>
+                                                <ArrowUpRight size={14} />
+                                            </a>
+                                        )}
+                                        {p.github && (
+                                            <a
+                                                href={p.github}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="proj-link"
+                                                onClick={() => trackOutbound(p.github, `project_github_${p.title}`)}
+                                            >
+                                                <Github size={14} />
+                                                <span>Source</span>
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </article>
                     ))}
                 </div>
             </div>
 
-            {/* Architecture Modal */}
             {selected && (
-                <div className="modal-overlay animate-fadeIn" onClick={() => setSelected(null)}>
-                    <div className="modal-panel" onClick={e => e.stopPropagation()}>
-                        <div className="modal-accent" style={{ background: selected.color }} />
-                        <button className="modal-close" onClick={() => setSelected(null)}>
-                            <X size={18} />
-                        </button>
-
+                <div className="modal-overlay" onClick={() => setSelected(null)}>
+                    <div className="bento-tile modal-panel" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
                         <div className="modal-head">
-                            <Layers size={22} style={{ color: selected.color || 'var(--color-amber)' }} />
                             <div>
+                                <span className="modal-sub mono">System Specifications</span>
                                 <h3 className="modal-title">{selected.title}</h3>
-                                <p className="modal-sub">System Architecture · Production Specs</p>
                             </div>
+                            <button type="button" className="modal-close" onClick={() => setSelected(null)} aria-label="Close modal">
+                                <X size={18} />
+                            </button>
                         </div>
 
                         <div className="modal-metrics">
-                            {[
-                                { Icon: Activity,    label: 'Throughput',     val: selected.arch.throughput, c: 'var(--color-amber)'   },
-                                { Icon: Cpu,         label: 'Latency SLA',    val: selected.arch.latency,    c: 'var(--color-indigo)'  },
-                                { Icon: Server,      label: 'Data Layer',     val: selected.arch.database,   c: 'var(--color-violet)'  },
-                                { Icon: ShieldCheck, label: 'Business Impact', val: selected.arch.impact,    c: 'var(--color-emerald)' },
-                            ].map(({ Icon, label, val, c }) => (
-                                <div key={label} className="metric-tile">
-                                    <Icon size={17} style={{ color: c }} />
-                                    <span className="metric-lbl">{label}</span>
-                                    <span className="metric-val">{val}</span>
-                                </div>
-                            ))}
+                            <div className="metric-tile">
+                                <span className="metric-lbl mono">Throughput</span>
+                                <span className="metric-val">{selected.arch.throughput}</span>
+                            </div>
+                            <div className="metric-tile">
+                                <span className="metric-lbl mono">Latency SLA</span>
+                                <span className="metric-val">{selected.arch.latency}</span>
+                            </div>
+                            <div className="metric-tile">
+                                <span className="metric-lbl mono">Data / Infra</span>
+                                <span className="metric-val">{selected.arch.database}</span>
+                            </div>
+                            <div className="metric-tile">
+                                <span className="metric-lbl mono">Outcome</span>
+                                <span className="metric-val">{selected.arch.impact}</span>
+                            </div>
                         </div>
 
-                        <div className="modal-footer">
-                            {selected.link && (
-                                <a href={selected.link}
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   className="btn btn-glow"
-                                   onClick={() => trackOutbound(selected.link, `modal_live_${selected.title}`)}>
-                                    <ExternalLink size={15} /> Live Demo
-                                </a>
-                            )}
-                            {selected.github && (
-                                <a href={selected.github}
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   className="btn btn-outline"
-                                   onClick={() => trackOutbound(selected.github, `modal_github_${selected.title}`)}>
-                                    <Github size={15} /> View Code
-                                </a>
-                            )}
-                        </div>
+                        {(selected.link || selected.github) && (
+                            <div className="modal-footer">
+                                {selected.link && (
+                                    <a
+                                        href={selected.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="btn btn-primary"
+                                        onClick={() => trackOutbound(selected.link, `modal_live_${selected.title}`)}
+                                    >
+                                        <span>Live Demo</span>
+                                        <ArrowUpRight size={15} />
+                                    </a>
+                                )}
+                                {selected.github && (
+                                    <a
+                                        href={selected.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="btn btn-secondary"
+                                        onClick={() => trackOutbound(selected.github, `modal_github_${selected.title}`)}
+                                    >
+                                        <Github size={15} />
+                                        <span>View Code</span>
+                                    </a>
+                                )}
+                            </div>
+                        )}
                     </div>
                 </div>
             )}

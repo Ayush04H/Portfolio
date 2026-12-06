@@ -1,0 +1,14 @@
+/* TEAM */
+Developer: Ayush Srivastava
+Role: Software Development Engineer
+Site: https://ayushprojects.space/
+Location: Gurugram, India
+GitHub: https://github.com/Ayush04H
+LinkedIn: https://www.linkedin.com/in/ayush-srivastava-aks04102002
+
+/* SITE */
+Last update: 2026-12-06
+Standards: HTML5, CSS3, ES2023, React 18, Vite 5
+Design System: Light Ice-Slate Neumorphism + Glassmorphism (UI/UX Pro Max)
+Fonts: Plus Jakarta Sans, Inter, JetBrains Mono
+Icons: Lucide React

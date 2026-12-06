@@ -1,148 +1,104 @@
-import React, { useEffect, useRef } from 'react';
-import { Calendar, MapPin, CheckCircle2 } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Card3D from './Card3D';
-import Experience3DCanvas from './canvas/Experience3DCanvas';
+import React from 'react';
+import { Briefcase, Database, Eye, FlaskConical, Calendar, MapPin } from 'lucide-react';
 import './Experience.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const Experience = () => {
-    const sectionRef = useRef(null);
-
     const experiences = [
         {
+            icon: <Briefcase size={16} />,
             company: 'Street Surge',
             role: 'Software Development Engineer',
-            period: 'Feb 2025 – Present',
-            location: 'Gurgaon, India',
-            color: 'var(--color-amber)',
+            period: '07/2025 – Present',
+            location: 'Gurugram, India',
+            type: 'Full-Time',
             achievements: [
-                'Engineered 3 full-stack platforms (Spring Boot, React, Python) serving 500+ daily active users.',
-                'Collaborated across 4 cross-functional teams shipping 12+ software releases on schedule.',
-                'Optimized routing algorithms processing 2M+ nodes, reducing fleet fuel costs by ~$15K.',
-                'Managed AWS infrastructure (EC2, RDS, Secrets Manager, Cognito) with 99.5% uptime.',
-                'Reduced P95 API latency by refactoring PostgreSQL query plans.',
-                'Built Django REST APIs automating 8 manual verification steps.',
-                'Established CI/CD with 90%+ unit test coverage.'
+                'Resolved OutOfMemory crashes in a high-scale GIS routing engine by implementing Spring Data JPA Projections and Jackson zero-allocation streaming, reducing heap footprint from 1.5GB to 60MB (>95%) and improving P90 API burst latency by 13.3x (68.5s to 5.1s).',
+                'Built the Schedio transit scheduling suite using Spring Boot and React, leveraging Timefold solvers and OR-Tools to automate vehicle routing, reducing manual scheduling cycles by over 75% and optimizing multi-depot fleet assignments.',
+                'Developed FLUX, a multi-tenant geospatial platform featuring dual-level Role-Based Access Control (RBAC) and a dynamic billing engine, integrating a Python microservice backend with a React/TypeScript frontend.',
+                'Consolidated 10+ Java and Python microservices onto a single AWS EC2 instance using Docker and NGINX with HTTP/2 and GZIP compression to reduce network payloads by 82%, while enforcing strict CI/CD pipelines.',
+                'Fortified system reliability by engineering comprehensive unit and integration test suites using JUnit and Mockito, ensuring robust code coverage and preventing regression issues across 3 core production modules.'
             ]
         },
         {
-            company: 'CereLabs',
+            icon: <Database size={16} />,
+            company: 'Street Surge',
+            role: 'Data Scientist & Machine Learning Intern',
+            period: '02/2025 – 06/2025',
+            location: 'Pune, India',
+            type: 'Internship',
+            achievements: [
+                'Engineered scalable Python ETL pipelines to extract, process, and load 10TB+ of raw spatial GPS telemetry data into Google BigQuery for downstream analytics.',
+                'Automated batch data workflows, reducing the overall processing pipeline time from 15 hours to 6 hours (a 60% reduction).'
+            ]
+        },
+        {
+            icon: <Eye size={16} />,
+            company: 'Pre-School AI Surveillance',
+            role: 'AI & Computer Vision Engineer',
+            period: 'Freelance',
+            location: 'Remote, India',
+            type: 'Freelance',
+            achievements: [
+                'Designed and delivered an AI-powered computer vision surveillance system for a pre-school to monitor classroom and campus safety feeds in real time.',
+                'Built automated detection and alerting pipelines using Python and Computer Vision models to flag safety anomalies and notify staff promptly.'
+            ]
+        },
+        {
+            icon: <FlaskConical size={16} />,
+            company: 'Cere Labs',
             role: 'Software Engineer Intern',
-            period: 'Jun 2024 – Aug 2024',
+            period: '06/2024 – 08/2024',
             location: 'Mumbai, India',
-            color: 'var(--color-indigo)',
+            type: 'Internship',
             achievements: [
-                'Built GenAI testing framework (Python + GPT-4 + OLLAMA) across 1,000+ complex prompt cases.',
-                'Co-developed vector similarity search cutting embedding latency across 50K+ documents.',
-                'Authored design docs and ran 200+ test cases to meet strict production SLAs.',
-                'Refined data ingestion pipelines handling 10GB+ unstructured data.'
-            ]
-        },
-        {
-            company: 'OziBook',
-            role: 'Data Analyst Intern',
-            period: 'Jan 2024 – Mar 2024',
-            location: 'Bengaluru, India',
-            color: 'var(--color-violet)',
-            achievements: [
-                'Automated web scraping with Python & BeautifulSoup, saving 15 hours/week.',
-                'Built 5 ETL pipelines cleaning 100K+ records for strategic analytics.',
-                'Implemented monitoring scripts across 3 database sources.'
+                'Engineered an automated Python testing framework utilizing pytest to systematically validate over 1,200 system prompts.',
+                'Developed vector-search indexing workflows using FAISS and OpenAI embeddings, significantly reducing large database retrieval latency by 45%.'
             ]
         }
     ];
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Laser beam draws downward as user scrolls
-            gsap.fromTo('.timeline-beam',
-                { scaleY: 0 },
-                {
-                    scaleY: 1,
-                    ease: 'none',
-                    transformOrigin: 'top center',
-                    scrollTrigger: {
-                        trigger: '.exp-timeline',
-                        start: 'top 75%',
-                        end:   'bottom 60%',
-                        scrub: 1.5,
-                    }
-                }
-            );
-
-            // Animate .exp-item and .exp-card together so cards are 100% visible and unfold with 3D perspective
-            gsap.fromTo('.exp-item',
-                { opacity: 0, x: 50, rotationX: 20, rotationY: -15, transformPerspective: 1000 },
-                {
-                    opacity: 1, x: 0, rotationX: 0, rotationY: 0, duration: 0.85, stagger: 0.2, ease: 'power3.out',
-                    scrollTrigger: { trigger: '.exp-timeline', start: 'top 82%' }
-                }
-            );
-        }, sectionRef);
-        return () => ctx.revert();
-    }, []);
-
     return (
-        <section id="experience" className="section experience" ref={sectionRef}>
-            {/* Dedicated 3D Visual for Work Experience */}
-            <Experience3DCanvas />
-
-            <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        <section id="experience" className="section experience">
+            <div className="container">
                 <div className="section-header">
-                    <h2 className="section-title">Work Experience</h2>
-                    <div className="title-underline"><span className="underline-dot" /></div>
+                    <span className="section-eyebrow">02 / Career</span>
+                    <h2 className="section-title">Experience</h2>
                     <p className="section-description">
-                        Building scalable systems, AI validation engines, and high-volume data pipelines
+                        Production backend engineering, spatial optimization, data pipelines, and freelance computer vision.
                     </p>
                 </div>
 
-                <div className="exp-timeline">
-                    {/* Vertical track */}
-                    <div className="timeline-track">
-                        <div className="timeline-beam" />
-                    </div>
-
-                    {experiences.map((exp, i) => (
-                        <div key={i} className="exp-item" style={{ '--exp-color': exp.color }}>
-                            {/* Node */}
-                            <div className="exp-node">
-                                <div className="node-core" />
-                                <div className="node-ring" />
+                <div className="exp-list">
+                    {experiences.map((exp, idx) => (
+                        <article key={idx} className="bento-tile exp-row">
+                            <div className="exp-left">
+                                <div className="exp-meta-line">
+                                    <Calendar size={13} className="exp-meta-icon" />
+                                    <span className="exp-period mono">{exp.period}</span>
+                                </div>
+                                <div className="exp-meta-line">
+                                    <MapPin size={13} className="exp-meta-icon" />
+                                    <span className="exp-location">{exp.location}</span>
+                                </div>
+                                <span className={`exp-type mono ${exp.type === 'Full-Time' ? 'active' : ''}`}>
+                                    {exp.icon}
+                                    <span>{exp.type}</span>
+                                </span>
                             </div>
 
-                            {/* Card */}
-                            <Card3D className="exp-card" maxTilt={6}>
-                                <div className="exp-top-bar" />
-                                <div className="exp-header">
-                                    <div>
-                                        <h3 className="exp-company">{exp.company}</h3>
-                                        <p className="exp-role">{exp.role}</p>
-                                    </div>
-                                    <div className="exp-meta">
-                                        <div className="meta-row">
-                                            <Calendar size={13} style={{ color: exp.color }} />
-                                            <span>{exp.period}</span>
-                                        </div>
-                                        <div className="meta-row">
-                                            <MapPin size={13} style={{ color: exp.color }} />
-                                            <span>{exp.location}</span>
-                                        </div>
-                                    </div>
+                            <div className="exp-right">
+                                <div className="exp-title-group">
+                                    <h3 className="exp-role">{exp.role}</h3>
+                                    <span className="exp-company">{exp.company}</span>
                                 </div>
 
-                                <ul className="exp-achievements">
-                                    {exp.achievements.map((a, ai) => (
-                                        <li key={ai} className="exp-ach">
-                                            <CheckCircle2 size={14} style={{ color: exp.color }} className="ach-icon" />
-                                            <span>{a}</span>
-                                        </li>
+                                <ul className="exp-bullets">
+                                    {exp.achievements.map((item, bIdx) => (
+                                        <li key={bIdx}>{item}</li>
                                     ))}
                                 </ul>
-                            </Card3D>
-                        </div>
+                            </div>
+                        </article>
                     ))}
                 </div>
             </div>

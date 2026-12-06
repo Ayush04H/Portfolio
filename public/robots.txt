@@ -1,0 +1,29 @@
+# robots.txt for https://ayushprojects.space/
+User-agent: *
+Allow: /
+
+# Explicitly allow major AI & search crawlers for portfolio discoverability
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemaps & LLM Context
+Sitemap: https://ayushprojects.space/sitemap.xml
+# LLMs context: https://ayushprojects.space/llms.txt
